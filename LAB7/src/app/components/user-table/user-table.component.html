@@ -1,0 +1,41 @@
+<h2>Users</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Gender</th>
+      <th>Birth Date</th>
+      <th>Age</th>
+      <th>Add to Favorites</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users" (click)="openPopup(user)">
+      <td>{{ user.name.first }}</td>
+      <td>{{ user.name.last }}</td>
+      <td>{{ user.gender }}</td>
+      <td>{{ user.dob.date | date:'shortDate' }}</td>
+      <td>{{ user.dob.age }}</td>
+      <td>
+        <button (click)="addFavorite(user); $event.stopPropagation()">Add</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="selectedUser" class="popup">
+  <h3>{{ selectedUser.name.first }} {{ selectedUser.name.last }}</h3>
+  <p>Email: {{ selectedUser.email }}</p>
+  <p>Phone: {{ selectedUser.phone }}</p>
+  <p>Gender: {{ selectedUser.gender }}</p>
+  <p>Birth Date: {{ selectedUser.dob.date | date:'shortDate' }}</p>
+  <p>Age: {{ selectedUser.dob.age }}</p>
+  <br/>
+  <button (click)="closePopup()">Close</button>
+</div>
+
+<h3>Favorites</h3>
+<ul>
+  <li *ngFor="let fav of favorites">{{ fav.name.first }} {{ fav.name.last }}</li>
+</ul>

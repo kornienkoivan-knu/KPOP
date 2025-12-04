@@ -1,0 +1,5 @@
+<h2>Відсортовані слова:</h2>
+<p *ngIf="sortedWords.length === 0">Немає слів для відображення</p>
+<ul>
+  <li *ngFor="let word of sortedWords">{{ word }}</li>
+</ul>
